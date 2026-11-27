@@ -1,10 +1,11 @@
 <script lang>
-    import { tasks, addTask, toggleTask } from '#lib/testdata.svelte.ts';
-    let incompleteTasks = $derived(
-        tasks.filter((task)=>!task.complete)
-    );
+    import TaskList from '#lib/TaskList.svelte';
+    import { tasks, addTask, toggleTask, getCategories } from '#lib/testdata.svelte.ts';
+
+    let categories = $derived(getCategories(tasks));
 
     let taskText = $state("");
+    
 </script>
 
 <h1>To Do List</h1>
@@ -14,11 +15,13 @@
     <button type="submit">Add Task</button>
 </form>
 
+<TaskList showComplete={false} tasks={tasks}/>
+
+<h2>Categories</h2>
 <ul>
-    {#each incompleteTasks as task}
+    {#each categories as category}
     <li>
-        <input type="checkbox" onclick={()=>toggleTask(task.id)}/>
-        <a href="/todos/{task.id}">{task.text}</a>
+        <a href="/todos/c_{category}">{category}</a>
     </li>
     {/each}
 </ul>
