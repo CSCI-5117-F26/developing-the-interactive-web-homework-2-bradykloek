@@ -1,14 +1,22 @@
-<h1>Completed</h1>
+<script>
+        import { tasks, addTask, toggleTask } from '#lib/testdata.svelte.ts';
+    let completeTasks = $derived(
+        tasks.filter((task)=>task.complete)
+    );
+</script>
+
+<h1>Completed Tasks</h1>
+
 
 <ul>
+    {#each completeTasks as task}
     <li>
-        <a href="/todos/task3">Homework!</a>
+        <input type="checkbox" onclick={()=>toggleTask(task.id)}/>
+        <a href="/todos/{task.id}">{task.text}</a>
     </li>
-    <li>
-        <a href="/todos/task4">Vacuum</a>
-    </li>
+    {/each}
 </ul>
 
 <nav>
-  <a href="/todos">Active Items</a>
+  <a href="/todos">Incomplete Items</a>
 </nav>
