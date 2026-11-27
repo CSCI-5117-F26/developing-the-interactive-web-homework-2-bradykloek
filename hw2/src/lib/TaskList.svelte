@@ -14,9 +14,9 @@
 </script>
 
 <ul>
-    {#each filteredTasks as task}
+    {#each filteredTasks as task (task.id)}
     <li>
-        <input type="checkbox" onclick={()=>toggleTask(task.id)}/>
+        <input type="checkbox" checked={task.complete} onclick={()=>toggleTask(task.id)}/>
         <a href="/todo/{task.id}">{task.text}</a>
     </li>
     {/each}
