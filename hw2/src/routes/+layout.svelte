@@ -7,6 +7,9 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<a href="/">Home</a>
+	<a href="/todos">To Do List</a>
+	<a href="/done">Completed</a>
 </svelte:head>
 
 {@render children()}
