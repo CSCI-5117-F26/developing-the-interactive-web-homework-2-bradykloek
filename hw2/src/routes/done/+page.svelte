@@ -2,10 +2,10 @@
 
 <ul>
     <li>
-        <a href="/todo/task3">Homework!</a>
+        <a href="/todos/task3">Homework!</a>
     </li>
     <li>
-        <a href="/todo/task4">Vacuum</a>
+        <a href="/todos/task4">Vacuum</a>
     </li>
 </ul>
 

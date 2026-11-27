@@ -8,11 +8,11 @@
 <ul>
     <li>
         <input type="checkbox" />
-        <a href="/todo/task1">Groceries!</a>
+        <a href="/todos/task1">Groceries!</a>
     </li>
     <li>
         <input type="checkbox" />
-        <a href="/todo/task2">Laundry :(</a>
+        <a href="/todos/task2">Laundry :(</a>
     </li>
 </ul>
 
