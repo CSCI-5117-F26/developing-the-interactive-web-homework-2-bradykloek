@@ -34,3 +34,7 @@ export function toggleTask(taskId: number) {
     const task = tasks.find((task)=>(task.id === taskId))
     if (task) task.complete = !task.complete;
 }
+
+export function getTask(taskId: number) {
+    return tasks.find((task)=>(task.id === taskId))
+}

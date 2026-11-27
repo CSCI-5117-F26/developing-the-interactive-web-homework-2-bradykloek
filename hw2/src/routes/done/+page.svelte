@@ -1,5 +1,5 @@
 <script>
-        import { tasks, addTask, toggleTask } from '#lib/testdata.svelte.ts';
+    import { tasks, toggleTask } from '#lib/testdata.svelte.ts';
     let completeTasks = $derived(
         tasks.filter((task)=>task.complete)
     );
