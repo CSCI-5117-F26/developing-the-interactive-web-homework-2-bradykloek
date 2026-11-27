@@ -4,3 +4,18 @@
     <input type="text" placeholder="Enter your task here" />
     <button type="submit">Add Task</button>
 </form>
+
+<ul>
+    <li>
+        <input type="checkbox" />
+        <a href="/todo/task1">Groceries!</a>
+    </li>
+    <li>
+        <input type="checkbox" />
+        <a href="/todo/task2">Laundry :(</a>
+    </li>
+</ul>
+
+<nav>
+  <a href="/done">Completed Items</a>
+</nav>
