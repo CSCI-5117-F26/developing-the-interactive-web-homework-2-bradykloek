@@ -9,7 +9,7 @@
         getTasks().filter((task)=>   
             task.complete === showComplete
             && (category === 'all' || task.category === category)
-        )
+        ).sort((a,b)=>b.timestamp-a.timestamp)
     );
 </script>
 
