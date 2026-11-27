@@ -1,50 +1,59 @@
 export interface Task {
-	id: number;
+	id: string;
 	text: string;
 	complete: boolean;
     category: string;
+    timestamp: number;
 } 
 
 export let tasks = $state<Task[]>([
     {
-        id: 1,
+        id: '1',
         text: "This is my first task name",
         complete: false,
-        category: "none"
+        category: "Uncategorized",
+        timestamp: 1
     },
     {
-        id: 2,
+        id: '2',
         text: "This is my second task name",
         complete: true,
-        category: "none"
+        category: "Uncategorized",
+        timestamp: 2
     },
     {
-        id: 3,
+        id: '3',
         text: "This is my third task name",
         complete: false,
-        category: "none"
+        category: "Uncategorized",
+        timestamp: 3
     }
 ]);
 
-export function addTask(taskText: string, category: string = "none") {
+export function getTasks() {
+    return tasks;
+}
+
+export function addTask(taskText: string, category: string = "Uncategorized") {
     tasks.push({
-        id: Date.now(),
+        id: String(Date.now()),
         text: taskText,
         complete: false,
-        category: category
+        category: category,
+        timestamp: Date.now()
     });
 }
 
-export function toggleTask(taskId: number) {
+export function toggleTask(taskId: string) {
     const task = tasks.find((task)=>(task.id === taskId))
     if (task) task.complete = !task.complete;
 }
 
-export function getTask(taskId: number) {
+export function getTask(taskId: string) {
     return tasks.find((task)=>(task.id === taskId))
 }
 
-export function getCategories(tasks){
+export function getCategories(){
     let categories = new Set();
     for (const task of tasks) {
         categories.add(task.category);

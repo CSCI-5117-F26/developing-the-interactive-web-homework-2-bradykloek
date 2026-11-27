@@ -1,27 +1,23 @@
-<script lang>
+<script>
     import TaskList from '#lib/TaskList.svelte';
-    import { tasks, addTask, toggleTask, getCategories } from '#lib/testdata.svelte.ts';
+    import AddTask from '#lib/AddTask.svelte';
 
-    let categories = $derived(getCategories(tasks));
+    import { getCategories } from '#lib/taskLogic.svelte.ts';
 
-    let taskText = $state("");
-    
+    let categories = $derived(getCategories());    
 </script>
 
 <h1>To Do List</h1>
 
-<form onsubmit={()=>addTask(taskText)}>
-    <input type="text" bind:value={taskText} placeholder="Enter your task here" />
-    <button type="submit">Add Task</button>
-</form>
+<AddTask showCategory={true}/>
 
-<TaskList showComplete={false} tasks={tasks}/>
+<TaskList showComplete={false}/>
 
 <h2>Categories</h2>
 <ul>
     {#each categories as category}
     <li>
-        <a href="/todos/c_{category}">{category}</a>
+        <a href="/todos/{category}">{category}</a>
     </li>
     {/each}
 </ul>
