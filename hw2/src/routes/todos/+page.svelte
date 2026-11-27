@@ -24,12 +24,17 @@
 
     let taskText = $state("");
 
-    function addTask(e) {
+    function addTask() {
         tasks.push({
             id: Date.now(),
             text: taskText,
             complete: false
         });
+    }
+
+    function completeTask(taskId) {
+        const task = tasks.find((task)=>(task.id === taskId))
+        if (task) task.complete = true;
     }
 </script>
 
@@ -43,7 +48,7 @@
 <ul>
     {#each incompleteTasks as task}
     <li>
-        <input type="checkbox" />
+        <input type="checkbox" onclick={()=>completeTask(task.id)}/>
         <a href="/todos/{task.id}">{task.text}!</a>
     </li>
     {/each}
