@@ -3,7 +3,6 @@ import { MONGODB_URI } from "$app/env/private";
 import { BSON, MongoClient, ObjectId } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
 //https://www.mongodb.com/docs/drivers/node/current/data-formats/extended-json/
-import { fail } from '@sveltejs/kit';
 
 export const EJSON = BSON.EJSON;
 
@@ -38,7 +37,7 @@ export async function addTaskAction(request: Request){
     const task = String(data.get("task") ?? "");
     const category = String(data.get("category") ?? "Uncategorized");
 
-    if (!task) return fail(400, "You must input a task name");
+    if (!task) return null;
 
     await db.collection("tasks").insertOne({
         text: task,
@@ -62,11 +61,11 @@ export async function addTaskAction(request: Request){
 
 export async function toggleTaskAction(request: Request){
     const data = await request.formData();
-    const taskId = String(data.get("taskId"));
-    if (!ObjectId.isValid(taskId)) return;
+    const taskId = String(data.get("taskId") ?? "").trim();
+    if (!ObjectId.isValid(taskId)) return null;
     const objId = new ObjectId(taskId);
     const task = await db.collection("tasks").findOne({_id: objId});
-    if (!task) return;
+    if (!task) return null;
 
     await db.collection("tasks").updateOne(
         {_id: objId},
@@ -75,17 +74,17 @@ export async function toggleTaskAction(request: Request){
 }
 
 export async function editTaskAction(request: Request){
-
     const data = await request.formData();
 
-    const taskId = String(data.get("taskId"));
-    const text = String(data.get("text") ?? "");
-    const category = String(data.get("category") ?? "Uncategorized");
+    const taskId = String(data.get("taskId") ?? "").trim();
+    const newText = String(data.get("text") ?? "").trim();
+    const newCategory = String(data.get("category") ?? "Uncategorized").trim();
+    if (!newText) return null;
 
-    if (!ObjectId.isValid(taskId)) return;
+    if (!ObjectId.isValid(taskId)) return null;
     const objId = new ObjectId(taskId);
-    await db.collection("text").updateOne({_id: objId},
-        {$set : {text, category}}
+    await db.collection("tasks").updateOne({_id: objId},
+        {$set : {text: newText, category: newCategory}}
     );
 }
 
@@ -102,5 +101,5 @@ export async function getTask(taskId: string) {
 }
 
 export async function getCategories(){
-    return await db.collection('tasks').distinct('category');
+    return await db.collection("tasks").distinct("category");
 }

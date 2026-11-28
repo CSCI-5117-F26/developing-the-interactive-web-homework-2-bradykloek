@@ -5,11 +5,6 @@
     const task = data.task;
     let taskText = $state(task?.text || "");
     let categoryText = $state(task?.category || "Uncategorized");
-
-    $effect(() => {
-		taskText = data.task?.text ?? "";
-		categoryText = data.task?.category ?? "Uncategorized";
-	});
 </script>
 
 <h1>To Do Page!</h1>
@@ -17,13 +12,14 @@
 
 <Checkbox taskId={task.id} complete={task.complete}></Checkbox>
 <form method="POST" action="?/editTask" use:enhance>
+    <input type="hidden" name="taskId" value={task.id}/>
     <label>
         Task Name:
-        <input type="text" bind:value={taskText}/>
+        <input type="text" name="text" bind:value={taskText}/>
     </label>
     <label>
         Category:
-        <input type="text" bind:value={categoryText}/>
+        <input type="text" name="category" bind:value={categoryText}/>
     </label>
     <button type="submit">Save</button>
 </form>
