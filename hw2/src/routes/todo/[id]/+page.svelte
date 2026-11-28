@@ -1,9 +1,9 @@
-<script>
+<!-- <script>
     import { page } from '$app/state';
-    import { getTask, toggleTask } from '#lib/taskLogic.svelte.ts';
+    import { getTask, toggleTask } from "#lib/database.server.ts";
     const task = getTask(String(page.params.id));
-    let taskText = $state(task?.text ?? "");
-    let categoryText = $state(task?.category ?? "Uncategorized");
+    let taskText = $state(task?.text || "");
+    let categoryText = $state(task?.category || "Uncategorized");
 
     function editTask(e){
         e.preventDefault();
@@ -28,4 +28,4 @@
         <input type="text" bind:value={categoryText}/>
     </label>
     <button type="submit">Save</button>
-</form>
+</form> -->

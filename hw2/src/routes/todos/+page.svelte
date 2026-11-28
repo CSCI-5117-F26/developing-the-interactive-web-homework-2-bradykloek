@@ -1,17 +1,15 @@
-<script>
-    import TaskList from '#lib/TaskList.svelte';
-    import AddTask from '#lib/AddTask.svelte';
-
-    import { getCategories } from '#lib/taskLogic.svelte.ts';
-
-    let categories = $derived(getCategories());    
+<script lang="ts">
+    import TaskList from "#lib/TaskList.svelte";
+    import AddTask from "#lib/AddTask.svelte";
+    import { page } from '$app/state';
+    let categories = $derived(page.data.categories);    
 </script>
 
 <h1>To Do List</h1>
 
 <AddTask showCategory={true}/>
 
-<TaskList showComplete={false}/>
+<TaskList tasks={page.data.tasks}/>
 
 <h2>Categories</h2>
 <ul>

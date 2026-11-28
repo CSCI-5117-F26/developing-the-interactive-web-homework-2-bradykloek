@@ -1,10 +1,11 @@
 <script>
     import TaskList from '#lib/TaskList.svelte';
+    import { page } from '$app/state';
 </script>
 
 <h1>Completed Tasks</h1>
 
-<TaskList showComplete={true}/>
+<TaskList tasks={page.data.tasks}/>
 
 <nav>
   <a href="/todos">Incomplete Items</a>

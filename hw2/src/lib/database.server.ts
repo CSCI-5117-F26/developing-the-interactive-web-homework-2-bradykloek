@@ -11,11 +11,12 @@ attachDatabasePool(mongo_client);
 
 export const db = mongo_client.db("tasks");
 
-export async function getTasks(complete: boolean, category: string = "Uncategorized") {
-    return await db.collection("tasks").find({
-        complete: complete, category: category
-    }).sort({timestamp: -1}).toArray();
+export async function getTasks(complete: boolean, category: string = "All") {
+    const filter: {complete: boolean, category?: string} = {complete: complete}
+    if (category !== "All") filter.category = category;
+    return await db.collection("tasks").find(filter).sort({timestamp: -1}).toArray();
 }
+
 
 export async function addTask(taskText: string, category: string = "Uncategorized") {
     await db.collection("tasks").insertOne({
@@ -39,7 +40,7 @@ export async function toggleTask(taskId: string) {
 }
 
 export async function getTask(taskId: string) {
-    if (!ObjectId.isValid(taskId)) return;
+    if (!ObjectId.isValid(taskId)) return null;
     return await db.collection("tasks").findOne({_id: new ObjectId(taskId)});
 }
 

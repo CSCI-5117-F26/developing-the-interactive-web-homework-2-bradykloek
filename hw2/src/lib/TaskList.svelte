@@ -1,22 +1,21 @@
 <script lang="ts">
-    import { getTasks, toggleTask } from '#lib/taskLogic.svelte.ts';
+    // import { getTasks, toggleTask } from "#lib/database.server.ts";
     let {
-        showComplete = false,
-        category = 'all',
+        tasks = []
     } = $props();
 
-    let filteredTasks = $derived(
-        getTasks().filter((task)=>   
-            task.complete === showComplete
-            && (category === 'all' || task.category === category)
-        ).sort((a,b)=>b.timestamp-a.timestamp)
-    );
+    // let filteredTasks = $derived(
+    //     getTasks(showComplete, category)
+    // );
 </script>
 
 <ul>
-    {#each filteredTasks as task (task.id)}
+    {#each tasks as task (task.id)}
     <li>
-        <input type="checkbox" checked={task.complete} onclick={()=>toggleTask(task.id)}/>
+        <form method="POST" action="?/toggleTask">
+            <input type="hidden" name="id" value={task.id}/>
+            <input type="checkbox" checked={task.complete} onclick={(e)=>e.currentTarget.form?.requestSubmit()}/>
+        </form>
         <a href="/todo/{task.id}">{task.text}</a>
     </li>
     {/each}
