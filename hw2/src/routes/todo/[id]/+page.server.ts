@@ -1,4 +1,4 @@
-import {toggleTaskAction, editTaskAction} from '#lib/database.server.ts';
+import {toggleTaskAction, editTaskAction, deleteTaskAction} from '#lib/database.server.ts';
 import type { Actions } from './$types';
 import type { PageServerLoad } from "./$types";
 import { getTask } from "#lib/database.server.ts";
@@ -14,5 +14,6 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 export const actions: Actions = {
     toggleTask: async ({request}) => {toggleTaskAction(request)},
-    editTask: async ({request}) => {editTaskAction(request)}
+    editTask: async ({request}) => {editTaskAction(request)},
+    deleteTask: async ({request}) => {return await deleteTaskAction(request)}
 };

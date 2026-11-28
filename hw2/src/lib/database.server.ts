@@ -1,5 +1,6 @@
 // Database startercode from kluver-flashcards. Thanks!
 import { MONGODB_URI } from "$app/env/private";
+import { fail, redirect } from '@sveltejs/kit';
 import { BSON, MongoClient, ObjectId } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
 //https://www.mongodb.com/docs/drivers/node/current/data-formats/extended-json/
@@ -37,7 +38,7 @@ export async function addTaskAction(request: Request){
     const task = String(data.get("task") ?? "");
     const category = String(data.get("category") ?? "Uncategorized");
 
-    if (!task) return null;
+    if (!task) return fail(400, "Task Name cannot be empty");
 
     await db.collection("tasks").insertOne({
         text: task,
@@ -62,10 +63,10 @@ export async function addTaskAction(request: Request){
 export async function toggleTaskAction(request: Request){
     const data = await request.formData();
     const taskId = String(data.get("taskId") ?? "").trim();
-    if (!ObjectId.isValid(taskId)) return null;
+    if (!ObjectId.isValid(taskId)) return fail(400, "TaskID Invalid");;
     const objId = new ObjectId(taskId);
     const task = await db.collection("tasks").findOne({_id: objId});
-    if (!task) return null;
+    if (!task) return fail(400, "Task not found");;
 
     await db.collection("tasks").updateOne(
         {_id: objId},
@@ -79,13 +80,22 @@ export async function editTaskAction(request: Request){
     const taskId = String(data.get("taskId") ?? "").trim();
     const newText = String(data.get("text") ?? "").trim();
     const newCategory = String(data.get("category") ?? "Uncategorized").trim();
-    if (!newText) return null;
+    if (!newText) return fail(400, "Task Name cannot be empty");;
 
-    if (!ObjectId.isValid(taskId)) return null;
+    if (!ObjectId.isValid(taskId)) return fail(400, "TaskID Invalid");;
     const objId = new ObjectId(taskId);
     await db.collection("tasks").updateOne({_id: objId},
         {$set : {text: newText, category: newCategory}}
     );
+}
+
+export async function deleteTaskAction(request: Request){
+    const data = await request.formData();
+    const taskId = String(data.get("taskId") ?? "").trim();
+    if (!ObjectId.isValid(taskId)) return fail(400, "TaskID Invalid");
+    const objId = new ObjectId(taskId);
+    await db.collection("tasks").deleteOne({_id: objId},);
+    return redirect(303, '/todos/');
 }
 
 export async function getTask(taskId: string) {

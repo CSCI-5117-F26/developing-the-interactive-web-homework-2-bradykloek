@@ -7,8 +7,12 @@
     let categoryText = $state(task?.category || "Uncategorized");
 </script>
 
-<h1>To Do Page!</h1>
-<p>{taskText}</p>
+<h1>{taskText}</h1>
+
+<form method="POST" action="?/deleteTask">
+    <input type="hidden" name="taskId" value={task.id}>
+    <input type="submit" value="Delete">
+</form>
 
 <Checkbox taskId={task.id} complete={task.complete}></Checkbox>
 <form method="POST" action="?/editTask" 
