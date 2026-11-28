@@ -1,6 +1,6 @@
 import type { Actions } from './$types';
 import type { PageServerLoad } from './$types';
-import {getTasks, addTaskAction, toggleTaskAction} from '#lib/database.server.ts';
+import {getTasks, addTaskAction, toggleTaskAction, deleteCategoryAction} from '#lib/database.server.ts';
 
 export const load: PageServerLoad = async ({params}) => {
     const tasks = await getTasks(false, params.category);
@@ -9,5 +9,6 @@ export const load: PageServerLoad = async ({params}) => {
 
 export const actions: Actions = {
     addTask: async ({request}) => {addTaskAction(request)},
-    toggleTask: async ({request}) => {toggleTaskAction(request)}
+    toggleTask: async ({request}) => {toggleTaskAction(request)},
+    deleteCategory: async ({request}) => {return await deleteCategoryAction(request)}
 };

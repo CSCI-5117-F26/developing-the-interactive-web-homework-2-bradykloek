@@ -98,6 +98,16 @@ export async function deleteTaskAction(request: Request){
     return redirect(303, '/todos/');
 }
 
+export async function deleteCategoryAction(request: Request){
+    const data = await request.formData();
+    const category = String(data.get("category")).trim();
+    if (category === "Uncategorized" || category === "All") return;
+    await db.collection("tasks").updateMany({category: category},
+        {$set : {category: "Uncategorized"}}
+    );
+    return redirect(303, '/todos/');
+}
+
 export async function getTask(taskId: string) {
     if (!ObjectId.isValid(taskId)) return null;
     const dbTask = await db.collection("tasks").findOne({_id: new ObjectId(taskId)});
