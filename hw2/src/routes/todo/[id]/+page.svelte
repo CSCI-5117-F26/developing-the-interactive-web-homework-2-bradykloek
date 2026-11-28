@@ -11,7 +11,12 @@
 <p>{taskText}</p>
 
 <Checkbox taskId={task.id} complete={task.complete}></Checkbox>
-<form method="POST" action="?/editTask" use:enhance>
+<form method="POST" action="?/editTask" 
+use:enhance={() => {
+    return async ({ update }) => {
+            await update({ reset: false });
+        };
+}}>
     <input type="hidden" name="taskId" value={task.id}/>
     <label>
         Task Name:
