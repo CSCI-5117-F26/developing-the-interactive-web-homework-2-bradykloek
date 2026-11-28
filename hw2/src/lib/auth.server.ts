@@ -3,6 +3,8 @@ import { db, mongo_client } from "./database.server";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { sveltekitCookies } from "better-auth/svelte-kit";
 import { getRequestEvent } from "$app/server";
+import { GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET } from "$app/env/private";
+
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
@@ -19,5 +21,12 @@ export const auth = betterAuth({
 
   emailAndPassword: { 
     enabled: true, 
-  }
+  },
+
+  socialProviders: { 
+        github: { 
+            clientId: GITHUB_CLIENT_ID, 
+            clientSecret: GITHUB_CLIENT_SECRET, 
+        } 
+    }
 });
