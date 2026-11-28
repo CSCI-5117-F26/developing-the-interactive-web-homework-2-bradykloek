@@ -1,7 +1,7 @@
 <script>
     import TaskList from '#lib/TaskList.svelte';
     import { page } from '$app/state';
-    const category = $derived(page.params.category || "Uncategorized");
+    const category = $derived(page.params.category);
 </script>
 
 <h1>Category: {category}</h1>
