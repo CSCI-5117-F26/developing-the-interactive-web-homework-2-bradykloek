@@ -63,7 +63,6 @@ export async function addTaskAction(request: Request){
 export async function toggleTaskAction(request: Request){
     const data = await request.formData();
     const taskId = String(data.get("taskId"));
-    console.log("TASK ID " + taskId)
     if (!ObjectId.isValid(taskId)) return;
     const objId = new ObjectId(taskId);
     const task = await db.collection("tasks").findOne({_id: objId});
@@ -75,9 +74,31 @@ export async function toggleTaskAction(request: Request){
     )
 }
 
+export async function editTaskAction(request: Request){
+
+    const data = await request.formData();
+
+    const taskId = String(data.get("taskId"));
+    const text = String(data.get("text") ?? "");
+    const category = String(data.get("category") ?? "Uncategorized");
+
+    if (!ObjectId.isValid(taskId)) return;
+    const objId = new ObjectId(taskId);
+    await db.collection("text").updateOne({_id: objId},
+        {$set : {text, category}}
+    );
+}
+
 export async function getTask(taskId: string) {
     if (!ObjectId.isValid(taskId)) return null;
-    return await db.collection("tasks").findOne({_id: new ObjectId(taskId)});
+    const dbTask = await db.collection("tasks").findOne({_id: new ObjectId(taskId)});
+    if (!dbTask) return null;
+    return {
+        id: dbTask._id.toString(),
+		text: String(dbTask.text ?? ""),
+		complete: Boolean(dbTask.complete),
+		category: String(dbTask.category ?? "Uncategorized")
+    }
 }
 
 export async function getCategories(){
