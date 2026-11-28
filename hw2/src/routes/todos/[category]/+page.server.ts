@@ -1,15 +1,13 @@
-import { fail } from '@sveltejs/kit';
-import {addTask} from '#lib/database.server.ts';
 import type { Actions } from './$types';
+import type { PageServerLoad } from './$types';
+import {getTasks, addTaskAction, toggleTaskAction} from '#lib/database.server.ts';
+
+export const load: PageServerLoad = async ({params}) => {
+    const tasks = await getTasks(false, params.category);
+    return {tasks};
+};
 
 export const actions: Actions = {
-    addTask: async ({request}) => {
-        const data = await request.formData();
-        const task = String(data.get("task") ?? "");
-        const category = String(data.get("category") ?? "Uncategorized");
-
-        if (!task) return fail(400, "You must input a task name");
-
-        await addTask(task, category);
-    }
+    addTask: async ({request}) => {addTaskAction(request)},
+    toggleTask: async ({request}) => {toggleTaskAction(request)}
 };

@@ -17,7 +17,7 @@
 <h1>To Do Page!</h1>
 <p>{task?.text}</p>
 
-<input type="checkbox" checked={task?.complete} onclick={()=>{if (task) toggleTask(task.id)}}/>
+<Checkbox taskId=task.id, complete=task.complete></Checkbox>
 <form onsubmit={editTask}>
     <label>
         Task Name:
