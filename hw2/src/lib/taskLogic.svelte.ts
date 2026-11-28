@@ -11,30 +11,27 @@ export let tasks = $state<Task[]>([
         id: '1',
         text: "This is my first task name",
         complete: false,
-        category: "Uncategorized",
+        category: "none",
         timestamp: 1
     },
     {
         id: '2',
         text: "This is my second task name",
         complete: true,
-        category: "Uncategorized",
+        category: "none",
         timestamp: 2
     },
     {
         id: '3',
         text: "This is my third task name",
         complete: false,
-        category: "Uncategorized",
+        category: "none",
         timestamp: 3
     }
 ]);
 
-export function getTasks() {
-    return tasks;
-}
 
-export function addTask(taskText: string, category: string = "Uncategorized") {
+export function addTask(tasks: Task[], taskText: string, category: string = "none") {
     tasks.push({
         id: String(Date.now()),
         text: taskText,
@@ -44,16 +41,16 @@ export function addTask(taskText: string, category: string = "Uncategorized") {
     });
 }
 
-export function toggleTask(taskId: string) {
+export function toggleTask(tasks: Task[], taskId: string) {
     const task = tasks.find((task)=>(task.id === taskId))
     if (task) task.complete = !task.complete;
 }
 
-export function getTask(taskId: string) {
+export function getTask(tasks: Task[], taskId: string) {
     return tasks.find((task)=>(task.id === taskId))
 }
 
-export function getCategories(){
+export function getCategories(tasks: Task[]){
     let categories = new Set();
     for (const task of tasks) {
         categories.add(task.category);
