@@ -10,6 +10,6 @@ export const load: PageServerLoad = async ({params}) => {
 };
 
 export const actions: Actions = {
-    addTask: async ({request}) => {addTaskAction(request)},
-    toggleTask: async ({request}) => {toggleTaskAction(request)}
+    addTask: async ({request}) => addTaskAction(request),
+    toggleTask: async ({request}) => toggleTaskAction(request)
 };

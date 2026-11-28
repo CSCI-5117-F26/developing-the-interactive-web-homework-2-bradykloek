@@ -24,7 +24,8 @@
                             taskText="";
                             categoryText="Uncategorized"
                         }
-                        await update();
+                        // reset: false needed to make the above changes apply
+                        await update({ reset: false });
                     }}}>
         <label>
             Task Name:
