@@ -1,13 +1,8 @@
 <script lang="ts">
-    // import { getTasks, toggleTask } from "#lib/database.server.ts";
     import Checkbox from "./Checkbox.svelte";
     let {
         tasks = []
     } = $props();
-
-    // let filteredTasks = $derived(
-    //     getTasks(showComplete, category)
-    // );
 </script>
 
 <ul>

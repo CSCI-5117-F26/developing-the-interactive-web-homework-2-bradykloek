@@ -1,14 +1,22 @@
 import { auth } from "#lib/auth.server.js";
 import { svelteKitHandler } from "better-auth/svelte-kit";
 import { building } from "$app/env";
+import { redirect } from "@sveltejs/kit";
 
 // called everytime the server receives a request
 export async function handle({ event, resolve }) {
 
-    const session = await auth.api.getSession({
+  const session = await auth.api.getSession({
     headers: event.request.headers,
   });
 
+  console.log(event.url.pathname === "/" || event.url.pathname.startsWith("/api/auth"))
+  // redirect non public stuff back to root!!!
+  if (!session && !(event.url.pathname === "/" || event.url.pathname.startsWith("/api/auth"))){
+    return redirect(303, '/');
+  }
+  event.locals.session = null;
+  event.locals.user = null;
   // Make session and user available on server
   if (session) {
     event.locals.session = session.session;
