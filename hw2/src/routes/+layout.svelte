@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { LayoutProps } from './$types';
-    import { authClient } from "../lib/auth.client";
+    import { authClient } from '#lib/auth.client.ts';
     import { goto } from '$app/navigation';
 	let { children }: LayoutProps = $props();
 	const session = authClient.useSession();
@@ -26,6 +26,6 @@
 		</nav>
 	</div>
 	{/if}
+	{@render children()}
 </div>
 
-{@render children()}
