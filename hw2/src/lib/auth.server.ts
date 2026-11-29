@@ -22,6 +22,10 @@ export const auth = betterAuth({
   emailAndPassword: { 
     enabled: true, 
   },
+  trustedOrigins: [
+		'https://homework2-cubbott4l-bk-8e9d.vercel.app',
+		'http://localhost:5173'
+	],
 
   socialProviders: { 
         github: { 
