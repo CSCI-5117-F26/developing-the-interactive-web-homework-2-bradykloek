@@ -2,7 +2,7 @@
     import { enhance } from '$app/forms';
     import Checkbox from "#lib/Checkbox.svelte";
     let { data } = $props();
-    const task = data.task;
+    const task = $derived(data.task);
     let taskText = $state(task?.text || "");
     let categoryText = $state(task?.category || "Uncategorized");
 </script>
