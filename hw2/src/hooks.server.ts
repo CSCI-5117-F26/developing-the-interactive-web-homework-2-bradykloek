@@ -10,7 +10,6 @@ export async function handle({ event, resolve }) {
     headers: event.request.headers,
   });
 
-  console.log(event.url.pathname === "/" || event.url.pathname.startsWith("/api/auth"))
   // redirect non public stuff back to root!!!
   if (!session && !(event.url.pathname === "/" || event.url.pathname.startsWith("/api/auth"))){
     return redirect(303, '/');
