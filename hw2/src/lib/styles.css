@@ -1,0 +1,79 @@
+a {
+		text-decoration: none;
+		color: #2c2c2c;
+		padding: 2px 4px;
+		border-radius: 6px;
+}
+
+a:hover {
+    background: rgb(255, 231, 254);
+}
+
+button, input[type="submit"]{
+    margin-top: 16px;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.task-header h1 {
+    margin: 0;
+}
+
+form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+input[type="checkbox"] {
+    width: 16px;
+	height: 16px;
+	margin: 0;
+	cursor: pointer;
+	accent-color: #eb25d7;
+}
+
+.taskInput {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+input[type="text"],
+textarea {
+    width: 30vw;
+	font-family: inherit;
+	font-size: 0.95rem;
+	padding: 8px 12px;
+	border: 1px solid #d1d5db;
+	border-radius: 6px;
+	background: #ffffff;
+	color: #2c2c2c;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+	outline: none;
+	border-color: #6b7280;
+}
+
+textarea {
+	resize: vertical;
+	min-height: 72px;
+}
+
+.delete-button {
+    margin-bottom: 30px;
+}
+

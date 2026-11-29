@@ -1,5 +1,5 @@
 <script lang="ts">
-	import "../../static/styles.css";
+	import "#lib/styles.css";
 
 	import type { LayoutProps } from './$types';
     import { authClient } from '#lib/auth.client.ts';

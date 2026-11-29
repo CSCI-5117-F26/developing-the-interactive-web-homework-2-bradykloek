@@ -18,7 +18,7 @@
         // }
     </script>
 <!-- use:enhance triggers AFTER the server handles the action so it clears the inputs correctly -->
-    <form method="POST" action="?/addTask" 
+    <form method="POST" action="?/addTask" class="taskInput"
         use:enhance={()=>{return async ({result, update}) =>{
                         if(result.type === 'success'){
                             taskText="";

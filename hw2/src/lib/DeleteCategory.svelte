@@ -6,6 +6,6 @@
 {#if category != "Uncategorized"}
 <form method="POST" action="?/deleteCategory">
     <input type="hidden" name="category" value={category}>
-    <input type="submit" value="Delete Category">
+    <input type="submit" value="Delete Category" class="delete-button">
 </form>
 {/if}
