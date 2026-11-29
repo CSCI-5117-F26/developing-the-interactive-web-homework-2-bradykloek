@@ -14,6 +14,11 @@ export async function handle({ event, resolve }) {
   if (!session && !(event.url.pathname === "/" || event.url.pathname.startsWith("/api/auth"))){
     return redirect(303, '/');
   }
+
+  if (session && event.url.pathname === "/" ){
+    return redirect(303, '/todos');
+  }
+  
   event.locals.session = null;
   event.locals.user = null;
   // Make session and user available on server
