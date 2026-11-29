@@ -11,8 +11,8 @@
 	<div class="sidebar">
 		<nav>
 			<h3>DoTo</h3>
-			<a href="(signedin)/todos">Todos</a>
-			<a href="(signedin)/done">Done</a>
+			<a href="/todos">Todos</a>
+			<a href="/done">Done</a>
 			<div>
 				<button class="signout"
 				onclick={async () => {
