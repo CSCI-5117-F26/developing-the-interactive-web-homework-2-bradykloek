@@ -8,5 +8,5 @@
 <TaskList tasks={page.data.tasks}/>
 
 <nav>
-  <a href="/todos">Incomplete Items</a>
+  <a href="/todos">Incomplete</a>
 </nav>

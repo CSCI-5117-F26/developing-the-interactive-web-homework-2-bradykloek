@@ -21,5 +21,5 @@
 </ul>
 
 <nav>
-  <a href="/done">Completed Items</a>
+  <a href="/done">Complete</a>
 </nav>

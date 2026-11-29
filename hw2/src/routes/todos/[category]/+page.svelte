@@ -7,7 +7,8 @@
     const category = $derived(page.params.category);
 </script>
 
-<h1>Category: {category}</h1>
+<h1>To Do List</h1>
+<h2>Category: {category}</h2>
 <DeleteCategory category={category}/>
 
 <AddTask showCategory={false}/>
@@ -16,5 +17,5 @@
 
 <nav>
   <a href="/todos">Back to All</a>
-  <a href="/done">Completed Items</a>
+  <a href="/done/{category}">Complete</a>
 </nav>
