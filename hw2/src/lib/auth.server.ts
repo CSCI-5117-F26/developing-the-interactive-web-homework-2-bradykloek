@@ -23,6 +23,7 @@ export const auth = betterAuth({
     enabled: true, 
   },
   trustedOrigins: [
+    'https://homework2-qddlik855-bk-8e9d.vercel.app',
 		'https://homework2-cubbott4l-bk-8e9d.vercel.app',
 		'http://localhost:5173'
 	],
